@@ -19,6 +19,9 @@ import org.springframework.web.bind.annotation.ResponseBody;
 
 import java.util.LinkedHashMap;
 import java.util.Map;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
+import java.util.Collections;
 
 @Controller
 public class LabNotificationRestController {
@@ -86,5 +89,16 @@ public class LabNotificationRestController {
         private String phoneNumber;
         private String message;
         private Boolean force;
+    }
+    @RequestMapping(value = "/rest/v1/rwandaemr/lab/notify", method = RequestMethod.POST)
+    @ResponseBody
+    public Object notifyPatient(HttpServletRequest request, HttpServletResponse response) throws ResponseException {
+        try {
+            throw new RuntimeException("Lab result notifications are not yet implemented");
+        } catch (Exception e) {
+            log.error("Error notifying patient of lab results", e);
+            response.setStatus(HttpServletResponse.SC_INTERNAL_SERVER_ERROR);
+            return Collections.singletonMap("error", e.getMessage());
+        }
     }
 }
