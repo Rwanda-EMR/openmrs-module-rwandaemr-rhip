@@ -141,3 +141,80 @@
     margin-right: 3px;
     font-size: 11px;
   }
+
+  .rwandaemr-latest-vitals .info-body {
+    padding-top: 4px;
+  }
+  .rwandaemr-latest-vitals-meta {
+    margin: 0 0 8px 0;
+    font-size: 11px;
+    color: #586767;
+    line-height: 1.3;
+  }
+  .rwandaemr-latest-vitals-empty {
+    margin: 4px 0;
+    font-size: 12px;
+    font-style: italic;
+    color: #888;
+  }
+  .rwandaemr-latest-vitals-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+    line-height: 1.25;
+  }
+  .rwandaemr-latest-vitals-table th {
+    padding: 4px 6px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: #0f766e;
+    background: #ecfdf5;
+    border-bottom: 1px solid #99f6e4;
+    text-align: left;
+  }
+  .rwandaemr-latest-vitals-table th:last-child,
+  .rwandaemr-latest-vitals-table td:last-child {
+    text-align: right;
+    width: 42%;
+  }
+  .rwandaemr-latest-vitals-table td {
+    padding: 5px 6px;
+    border-bottom: 1px solid #e8efee;
+    vertical-align: middle;
+    color: #243333;
+  }
+  .rwandaemr-latest-vitals-table tbody tr:nth-child(even) td {
+    background: #f8fbfb;
+  }
+  .rwandaemr-latest-vitals-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .rwandaemr-latest-vitals-table tr.is-empty td {
+    color: #9aa7a7;
+  }
+  .rwandaemr-vital-label {
+    display: inline;
+  }
+  .rwandaemr-vital-abbr {
+    display: none;
+    font-weight: 600;
+    color: #0f766e;
+  }
+  .rwandaemr-vital-value {
+    font-weight: 700;
+    font-size: 13px;
+    color: #174d50;
+  }
+  .rwandaemr-latest-vitals-table tr.is-empty .rwandaemr-vital-value {
+    font-weight: 500;
+    color: #9aa7a7;
+  }
+  .rwandaemr-vital-unit {
+    margin-left: 3px;
+    font-size: 10px;
+    font-weight: 500;
+    color: #637171;
+  }

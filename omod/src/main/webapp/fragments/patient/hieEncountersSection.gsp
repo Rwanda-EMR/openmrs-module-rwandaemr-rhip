@@ -20,7 +20,7 @@ ui.includeCss("rwandaemr", "hie/hie.css")
 <div id="ips-view-dialog" class="dialog" style="display: none">
     <div class="dialog-header">
         <i class="icon-file-text"></i>
-        <h3 id="ips_title">International Patient Summary (IPS)</h3>
+        <h3 id="ips_title">Clinical Records Summary</h3>
     </div>
     <div class="dialog-content">
         <div id="ips-data"></div>
@@ -43,8 +43,8 @@ ui.includeCss("rwandaemr", "hie/hie.css")
         <a id="open-ips-link"
            data-upid="${upid}"
            data-load-ips-url="${ ui.actionLink("rwandaemr", "patient/hieEncountersSection", "loadIps") }"
-           title="Open International Patient Summary"
-           href="javascript:void(0);">International Patient Summary (IPS) <i class="fas fa-eye"></i></a>
+           title="Open Clinical Records Summary"
+           href="javascript:void(0);">Clinical Records Summary <i class="fas fa-eye"></i></a>
         <g:if test="${error}">
             <div style="color: red; font-weight: bold; margin-top: 10px;">${error}</div>
         </g:if>
@@ -477,7 +477,7 @@ ui.includeCss("rwandaemr", "hie/hie.css")
         var clicked = jq(this);
         var upid = clicked.data("upid") || "";
         var loadIpsUrl = clicked.data("load-ips-url") || "";
-        jq("#ips_title").html("International Patient Summary (IPS)");
+        jq("#ips_title").html("Clinical Records Summary");
         jq("#ips-data").html(
             "<div style='padding: 10px 0;'>" +
             "<i class='icon-spinner icon-spin' style='margin-right: 8px;'></i>" +

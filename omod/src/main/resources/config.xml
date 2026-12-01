@@ -165,7 +165,21 @@
 		</description>
 	</globalProperty>
 
+	<globalProperty>
+		<property>rwandaemr.triage.attendedDoctorNameConceptUuid</property>
+		<defaultValue>04a58a28-256d-5f89-aefa-df97152c2b79</defaultValue>
+		<description>
+			Concept UUID used to store the attending doctor name as a text observation.
+		</description>
+	</globalProperty>
 
+	<globalProperty>
+		<property>rwandaemr.triage.attendedTimeConceptUuid</property>
+		<defaultValue>4fb1dd02-44f8-5dd2-b80e-3775a33634c5</defaultValue>
+		<description>
+			Concept UUID used to store the attend time as a datetime observation.
+		</description>
+	</globalProperty>
 
 	<globalProperty>
 		<property>rwandaemr.insuranceIntegration.baseUrl</property>

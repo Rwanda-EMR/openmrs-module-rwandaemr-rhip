@@ -7,6 +7,7 @@ import org.openmrs.Location;
 import org.openmrs.LocationTag;
 import org.openmrs.api.context.Context;
 import org.openmrs.api.LocationService;
+import org.openmrs.module.ModuleFactory;
 import org.openmrs.module.htmlformentry.FormEntrySession;
 import org.openmrs.module.htmlformentry.velocity.VelocityContextContentProvider;
 import org.openmrs.module.emrapi.EmrApiConstants;
@@ -26,19 +27,29 @@ public class RwandaEmrVelocityContextProvider implements VelocityContextContentP
     @Override
     public void populateContext(FormEntrySession formEntrySession, VelocityContext velocityContext) {
 
-        // Add in appointment services
+        // Add in appointment services when mohappointment is available to this module's classloader.
         List<String> appointmentServiceConceptUuids = new ArrayList<>();
         List<String> appointmentServiceNames = new ArrayList<>();
 
-        List<Services> services = AppointmentUtil.getAllServices();
-        services.sort(Comparator.comparing(Services::getName));
-
-        for (Services service : services) {
-            if (service.getConcept() != null) {
-                appointmentServiceConceptUuids.add(service.getConcept().getUuid());
-                appointmentServiceNames.add(service.getName());
+        try {
+            if (ModuleFactory.isModuleStarted("mohappointment")) {
+                List<Services> services = AppointmentUtil.getAllServices();
+                if (services != null) {
+                    services.sort(Comparator.comparing(Services::getName, Comparator.nullsLast(String::compareToIgnoreCase)));
+                    for (Services service : services) {
+                        if (service != null && service.getConcept() != null) {
+                            appointmentServiceConceptUuids.add(service.getConcept().getUuid());
+                            appointmentServiceNames.add(service.getName());
+                        }
+                    }
+                }
             }
         }
+        catch (NoClassDefFoundError | Exception e) {
+            // Do not break form entry/view when mohappointment is missing from the classloader.
+            log.warn("Unable to load appointment services into HTML form velocity context: " + e.getMessage());
+        }
+
         formEntrySession.addToVelocityContext("appointmentServiceConceptUuids", String.join(",", appointmentServiceConceptUuids));
         formEntrySession.addToVelocityContext("appointmentServiceConceptNames", String.join(",", appointmentServiceNames));
 

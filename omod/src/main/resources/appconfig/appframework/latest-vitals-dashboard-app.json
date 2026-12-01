@@ -1,0 +1,24 @@
+[
+  {
+    "id": "rwandaemr.latestVitals",
+    "description": "Latest patient vital signs on the clinician dashboard",
+    "label": "rwandaemr.vitals.latest",
+    "icon": "icon-heart",
+    "order": 0,
+    "config": {
+      "label": "Latest Vitals"
+    },
+    "extensions": [
+      {
+        "id": "rwandaemr.latestVitals.clinicianDashboardFirstColumn",
+        "appId": "rwandaemr.latestVitals",
+        "extensionPointId": "patientDashboard.firstColumnFragments",
+        "order": 0,
+        "extensionParams": {
+          "provider": "rwandaemr",
+          "fragment": "patient/latestVitals"
+        }
+      }
+    ]
+  }
+]

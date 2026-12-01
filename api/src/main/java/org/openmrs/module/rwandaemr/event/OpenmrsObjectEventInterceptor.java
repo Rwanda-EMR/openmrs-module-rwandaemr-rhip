@@ -110,8 +110,10 @@ public class OpenmrsObjectEventInterceptor extends EmptyInterceptor {
 			for (int i=0; i<propertyNames.length; i++) {
 				String propertyName = propertyNames[i];
 				if (propertyName.equals("voided")) {
-					wasVoided = BooleanUtils.isTrue((Boolean) previousState[i]);
-					isVoided = BooleanUtils.isTrue((Boolean) currentState[i]);
+					// Hibernate can pass previousState=null for detached/merge updates
+					// (e.g. Initializer saveConcept on an existing UUID).
+					wasVoided = previousState != null && BooleanUtils.isTrue((Boolean) previousState[i]);
+					isVoided = currentState != null && BooleanUtils.isTrue((Boolean) currentState[i]);
 				}
 			}
 		}
